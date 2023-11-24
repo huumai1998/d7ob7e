@@ -21,17 +21,17 @@ export const DarkModeBtn = () => {
   const currentTheme = theme === "system" ? systemTheme : theme;
   return (
     <>
-      <div className="theme-container">
+      <div className="cursor-pointer">
         {currentTheme === "light" ? (
           <>
-            <div className="themeChange" onClick={() => setTheme("dark")}>
+            <div className="" onClick={() => setTheme("dark")}>
               {/* <BsCloudMoonFill /> */}
               <FaRegMoon />
             </div>
           </>
         ) : (
           <>
-            <div className="themeChange" onClick={() => setTheme("light")}>
+            <div className="" onClick={() => setTheme("light")}>
               <IoIosSunny />
             </div>
           </>
