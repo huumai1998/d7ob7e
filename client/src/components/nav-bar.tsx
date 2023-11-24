@@ -1,19 +1,32 @@
-// import Link from "next/link";
-// import React from "react";
+// components/Navbar.tsx
+import React, { useEffect, useState } from "react";
 
-// export const NavBar = () => {
-//   const user = "authenticate";
-//   return (
-//     <section>
-//       <div>
-//         <div>
-//           <img src="" alt="Logos" />
-//         </div>
-//         <div>
-//           <Link href="/">Home</Link>
-//           <Link href="about">About</Link>
-//         </div>
-//       </div>
-//     </section>
-//   );
-// };
+export const Navbar: React.FC = () => {
+  const [scrolling, setScrolling] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = window.scrollY;
+      setScrolling(scrollTop > 50);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  return (
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 p-4 ${
+        scrolling ? "custom-bg" : "bg-transparent"
+      }`}
+    >
+      {/* Add your navigation content here */}
+      <div className="container mx-auto">
+        <p className="text-white">My Navbar</p>
+      </div>
+    </nav>
+  );
+};
