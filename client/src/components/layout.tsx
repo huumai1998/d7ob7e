@@ -2,6 +2,7 @@
 import React from "react";
 import Head from "next/head";
 import { Navbar } from ".";
+import { Provider } from "@/provider/themeProvider";
 
 interface LayoutProps {
   title?: string;
@@ -20,8 +21,11 @@ export const Layout: React.FC<LayoutProps> = ({
         <title>{title}</title>
         <meta name="description" content={description} />
       </Head>
-      <Navbar />
-      {children}
+      <Provider>
+        {" "}
+        <Navbar />
+        {children}
+      </Provider>
     </div>
   );
 };

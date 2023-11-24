@@ -1,4 +1,5 @@
 "use client";
+import { DarkModeBtn } from "@/provider/darkModeBtn";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 
@@ -27,12 +28,12 @@ export const Navbar: React.FC = () => {
       }`}
     >
       <div className="container mx-auto">
-        <p
-          className="text-black cursor-pointer"
-          onClick={() => router.push("/")}
-        >
+        <p className="cursor-pointer" onClick={() => router.push("/")}>
           My Navbar
         </p>
+        <div>
+          <DarkModeBtn />
+        </div>
       </div>
     </nav>
   );

@@ -1,0 +1,14 @@
+html,
+body {
+  color: black;
+  background: white;
+}
+
+[data-theme="dark"],
+[data-theme="dark"] body {
+  color: white;
+  background: black;
+  .custom-bg {
+    background-color: rgba($color: rgb(170, 170, 170), $alpha: 0.8);
+  }
+}
