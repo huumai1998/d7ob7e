@@ -1,6 +1,7 @@
 // components/Layout.tsx
 import React from "react";
 import Head from "next/head";
+import { Navbar } from ".";
 
 interface LayoutProps {
   title?: string;
@@ -19,6 +20,7 @@ export const Layout: React.FC<LayoutProps> = ({
         <title>{title}</title>
         <meta name="description" content={description} />
       </Head>
+      <Navbar />
       {children}
     </div>
   );

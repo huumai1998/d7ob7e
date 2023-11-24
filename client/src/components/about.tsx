@@ -1,5 +1,5 @@
 import React from "react";
 
 export const About = () => {
-  return <div>A</div>;
+  return <div className="h-screen">A</div>;
 };

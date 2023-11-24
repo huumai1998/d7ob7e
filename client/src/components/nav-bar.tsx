@@ -1,9 +1,11 @@
 "use client";
+import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 
 export const Navbar: React.FC = () => {
   const [scrolling, setScrolling] = useState(false);
   const user = "authenticated";
+  const router = useRouter();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -24,9 +26,13 @@ export const Navbar: React.FC = () => {
         scrolling ? "custom-bg" : "bg-transparent"
       }`}
     >
-      {/* Add your navigation content here */}
       <div className="container mx-auto">
-        <p className="text-black">My Navbar</p>
+        <p
+          className="text-black cursor-pointer"
+          onClick={() => router.push("/")}
+        >
+          My Navbar
+        </p>
       </div>
     </nav>
   );
