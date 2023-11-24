@@ -1,8 +1,9 @@
-// components/Navbar.tsx
+"use client";
 import React, { useEffect, useState } from "react";
 
 export const Navbar: React.FC = () => {
   const [scrolling, setScrolling] = useState(false);
+  const user = "authenticated";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,7 +26,7 @@ export const Navbar: React.FC = () => {
     >
       {/* Add your navigation content here */}
       <div className="container mx-auto">
-        <p className="text-white">My Navbar</p>
+        <p className="text-black">My Navbar</p>
       </div>
     </nav>
   );
