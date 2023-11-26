@@ -5,5 +5,5 @@ interface ButtonProps {
 }
 
 export const Button: React.FC<ButtonProps> = ({ children }) => {
-  return <div className="btn btn-outline text-white">{children}</div>;
+  return <div className="btn btn-outline">{children}</div>;
 };

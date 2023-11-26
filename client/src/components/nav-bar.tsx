@@ -1,7 +1,10 @@
 "use client";
 import { DarkModeBtn } from "@/provider/darkModeBtn";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
+import { Button } from ".";
+import { CiLogin, CiLogout } from "react-icons/ci";
 
 export const Navbar: React.FC = () => {
   const [scrolling, setScrolling] = useState(false);
@@ -27,12 +30,30 @@ export const Navbar: React.FC = () => {
         scrolling ? "custom-bg shadow-lg shadow-black-500/40" : "bg-transparent"
       }`}
     >
-      <div className="justify-around flex">
+      <div className="justify-around flex text-center items-center">
         <div className="cursor-pointer" onClick={() => router.push("/")}>
           My Navbar
         </div>
         <div>
-          <DarkModeBtn />
+          <div className="justify-between flex text-center items-center gap-5">
+            <DarkModeBtn />
+            <Link href="/">About</Link>
+            <Link href="/">About</Link>
+            <Link href="/">About</Link>
+            {user ? (
+              <>
+                <Button>
+                  Login <CiLogin size="25" />
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button>
+                  Logout <CiLogout size="25" />
+                </Button>
+              </>
+            )}
+          </div>
         </div>
       </div>
     </nav>

@@ -26,13 +26,13 @@ export const DarkModeBtn = () => {
           <>
             <div className="" onClick={() => setTheme("dark")}>
               {/* <BsCloudMoonFill /> */}
-              <FaRegMoon />
+              <FaRegMoon size="20" />
             </div>
           </>
         ) : (
           <>
             <div className="" onClick={() => setTheme("light")}>
-              <IoIosSunny />
+              <IoIosSunny size="20" />
             </div>
           </>
         )}
