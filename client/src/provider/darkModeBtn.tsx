@@ -1,6 +1,5 @@
 "use client";
 import { useTheme } from "next-themes";
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { FaRegMoon } from "react-icons/fa6";
 import { IoIosSunny } from "react-icons/io";
