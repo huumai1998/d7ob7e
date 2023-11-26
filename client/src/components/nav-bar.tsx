@@ -23,14 +23,14 @@ export const Navbar: React.FC = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 p-4 ${
-        scrolling ? "custom-bg" : "bg-transparent"
+      className={`transition duration-300 ease-out fixed top-0 left-0 right-0 z-50 p-4 ${
+        scrolling ? "custom-bg shadow-lg shadow-black-500/40" : "bg-transparent"
       }`}
     >
-      <div className="container mx-auto">
-        <p className="cursor-pointer" onClick={() => router.push("/")}>
+      <div className="justify-around flex">
+        <div className="cursor-pointer" onClick={() => router.push("/")}>
           My Navbar
-        </p>
+        </div>
         <div>
           <DarkModeBtn />
         </div>

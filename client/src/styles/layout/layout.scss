@@ -9,6 +9,9 @@ body {
   color: white;
   background: black;
   .custom-bg {
-    background-color: rgba($color: rgb(170, 170, 170), $alpha: 0.8);
+    background-color: rgba($color: rgb(12, 12, 12), $alpha: 0.8);
+    -webkit-box-shadow: 0 4px 6px -6px rgb(190, 188, 188) 585;
+    -moz-box-shadow: 0 4px 6px -6px rgb(190, 188, 188) 585;
+    box-shadow: 0 4px 6px -6px rgb(253, 252, 252) 585;
   }
 }
