@@ -11,6 +11,26 @@ export const Navbar: React.FC = () => {
   const user = "authenticated";
   const router = useRouter();
 
+  const links = [
+    {
+      id: 1,
+      link: "about",
+      href: "/",
+    },
+
+    {
+      id: 2,
+      link: "about",
+      href: "#about",
+    },
+
+    {
+      id: 3,
+      link: "about",
+      href: "/",
+    },
+  ];
+
   useEffect(() => {
     const handleScroll = () => {
       const scrollTop = window.scrollY;
@@ -32,14 +52,18 @@ export const Navbar: React.FC = () => {
     >
       <div className="justify-around flex text-center items-center">
         <div className="cursor-pointer" onClick={() => router.push("/")}>
-          My Navbar
+          LOGO
+        </div>
+        <div className="justify-between flex text-center items-center gap-5">
+          {links.map(({ id, link, href }) => (
+            <div key={id}>
+              <Link href={href}>{link}</Link>
+            </div>
+          ))}
         </div>
         <div>
           <div className="justify-between flex text-center items-center gap-5">
             <DarkModeBtn />
-            <Link href="/">About</Link>
-            <Link href="/">About</Link>
-            <Link href="/">About</Link>
             {user ? (
               <>
                 <Button>
