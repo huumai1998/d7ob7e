@@ -1,8 +1,6 @@
 class User < ApplicationRecord
-    validates :fullName, presence: true
-    validates :email, presence: true, uniqueness: true
-    validates :password, presence: true
-    validates :address, presence: true
-    validates :phone, presence: true
-    validates :repassword, presence: true
-  end
+  has_secure_password
+
+  validates :email, presence: true, format: { with: /\A[^@\s]+@[^@\s]+\z/, message:  "Must be a valid email address"}, 
+  uniqueness: { case_sensitive: false}
+end
