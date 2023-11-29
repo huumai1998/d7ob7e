@@ -58,7 +58,7 @@ export const Navbar: React.FC = () => {
         <div className="cursor-pointer" onClick={() => router.push("/")}>
           LOGO
         </div>
-        <div className="">
+        <div className="justify-between flex text-center items-center gap-[4vw]">
           {links.map(({ id, link, href, className }) => (
             <div key={id} className={className}>
               <Link href={href}>{link}</Link>
@@ -66,9 +66,9 @@ export const Navbar: React.FC = () => {
           ))}
         </div>
         <div>
-          <div className="justify-between flex text-center items-center gap-5">
+          <div className="justify-between flex text-center items-center gap-4">
             <DarkModeBtn />
-            <GiHamburgerMenu />
+            <GiHamburgerMenu className="md:hidden" />
             {user ? (
               <>
                 <Button>
