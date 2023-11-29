@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { Button } from ".";
 import { CiLogin, CiLogout } from "react-icons/ci";
+import { GiHamburgerMenu } from "react-icons/gi";
 
 export const Navbar: React.FC = () => {
   const [scrolling, setScrolling] = useState(false);
@@ -16,18 +17,21 @@ export const Navbar: React.FC = () => {
       id: 1,
       link: "about",
       href: "/",
+      className: "hover:text-gray-500",
     },
 
     {
       id: 2,
       link: "about",
       href: "#about",
+      className: "hover:text-gray-500",
     },
 
     {
       id: 3,
       link: "about",
       href: "/",
+      className: "hover:text-gray-500",
     },
   ];
 
@@ -54,9 +58,9 @@ export const Navbar: React.FC = () => {
         <div className="cursor-pointer" onClick={() => router.push("/")}>
           LOGO
         </div>
-        <div className="justify-between flex text-center items-center gap-5">
-          {links.map(({ id, link, href }) => (
-            <div key={id}>
+        <div className="">
+          {links.map(({ id, link, href, className }) => (
+            <div key={id} className={className}>
               <Link href={href}>{link}</Link>
             </div>
           ))}
@@ -64,6 +68,7 @@ export const Navbar: React.FC = () => {
         <div>
           <div className="justify-between flex text-center items-center gap-5">
             <DarkModeBtn />
+            <GiHamburgerMenu />
             {user ? (
               <>
                 <Button>
