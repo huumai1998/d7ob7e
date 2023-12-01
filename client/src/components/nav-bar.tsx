@@ -103,7 +103,7 @@ export const Navbar: React.FC = () => {
       </div>
       {open && (
         <div className="md:hidden">
-          <div className="space-y-1 px-2 pb-3 pt-2 sm:px-3">
+          <div className="nav-custom absolute left-0 z-10 mt-4 w-full  origin-top-right rounded-md py-1 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
             <div className="" aria-current="page">
               {links.map(({ id, link, href, className }) => (
                 <div key={id} className={className}>
