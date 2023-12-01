@@ -73,7 +73,7 @@ export const Navbar: React.FC = () => {
           <div className="justify-between flex text-center items-center gap-4">
             <DarkModeBtn />
             <div className="hidden md:block">
-              {!user ? (
+              {user ? (
                 <>
                   <Button>
                     Login <CiLogin size="25" />
@@ -107,33 +107,31 @@ export const Navbar: React.FC = () => {
       </div>
       {open && (
         <div className="md:hidden">
-          <div className="nav-custom p-6 absolute left-0 z-10 mt-4 w-full  origin-top-right rounded-md py-5 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
-            <div className="">
-              <div className="" aria-current="page">
-                {links.map(({ id, link, href, className }) => (
-                  <div key={id} className={className}>
-                    <Link href={href}>{link}</Link>
+          <div className="nav-custom p-6 absolute left-0 z-10 mt-4 w-full  origin-top-right rounded-md py-3 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
+            <div className="" aria-current="page">
+              {links.map(({ id, link, href, className }) => (
+                <div key={id} className={className}>
+                  <Link href={href}>{link}</Link>
+                </div>
+              ))}
+            </div>
+            <div className="border-t border-gray-700 pb-3 pt-4">
+              {user ? (
+                <>
+                  <Button>
+                    Login <CiLogin size="25" />
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <div>
+                    <p>Hello Huu </p>
                   </div>
-                ))}
-              </div>
-              <div className="border-t border-gray-700 pb-3 pt-4">
-                {!user ? (
-                  <>
-                    <Button>
-                      Login <CiLogin size="25" />
-                    </Button>
-                  </>
-                ) : (
-                  <>
-                    <div>
-                      <p>Hello Huu </p>
-                    </div>
-                    <Button>
-                      <CiLogout size="25" />
-                    </Button>
-                  </>
-                )}
-              </div>
+                  <Button>
+                    <CiLogout size="25" />
+                  </Button>
+                </>
+              )}
             </div>
           </div>
         </div>
