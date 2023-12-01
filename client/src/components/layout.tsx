@@ -22,7 +22,7 @@ export const Layout: React.FC<LayoutProps> = ({
         <title>{title}</title>
         <meta name="description" content={description} />
       </Head>
-      <div className={poppins.className}>
+      <div className={`${poppins.className}`}>
         <div className="flex flex-col min-h-screen">
           <Provider>
             {" "}
