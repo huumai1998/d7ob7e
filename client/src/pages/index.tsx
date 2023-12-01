@@ -6,7 +6,7 @@ const HomePage: React.FC = () => {
   return (
     <>
       <Layout title="Home Page" description="This is home pages">
-        <div className="m-0 max-w-7xl p-0 box-border overflow-hidden scroll-smooth">
+        <div className="">
           <MainPage />
           <MainPage />
           <MainPage />

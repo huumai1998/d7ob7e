@@ -1,6 +1,6 @@
 import React from "react";
 import Head from "next/head";
-import { Navbar } from ".";
+import { Footer, Navbar } from ".";
 import { Provider } from "@/provider/themeProvider";
 import { Poppins } from "next/font/google";
 
@@ -23,11 +23,14 @@ export const Layout: React.FC<LayoutProps> = ({
         <meta name="description" content={description} />
       </Head>
       <div className={poppins.className}>
-        <Provider>
-          {" "}
-          <Navbar />
-          {children}
-        </Provider>
+        <div className="flex flex-col min-h-screen">
+          <Provider>
+            {" "}
+            <Navbar />
+            <main className="flex-grow">{children}</main>
+            <Footer />
+          </Provider>
+        </div>
       </div>
     </>
   );
