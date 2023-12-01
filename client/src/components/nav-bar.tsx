@@ -103,13 +103,15 @@ export const Navbar: React.FC = () => {
       </div>
       {open && (
         <div className="md:hidden">
-          <div className="">
-            {links.map(({ id, link, href, className }) => (
-              <div key={id} className={className}>
-                <Link href={href}>{link}</Link>
-              </div>
-            ))}
-            <div>
+          <div className="space-y-1 px-2 pb-3 pt-2 sm:px-3">
+            <div className="" aria-current="page">
+              {links.map(({ id, link, href, className }) => (
+                <div key={id} className={className}>
+                  <Link href={href}>{link}</Link>
+                </div>
+              ))}
+            </div>
+            <div className="border-t border-gray-700 pb-3 pt-4">
               {user ? (
                 <>
                   <Button>
