@@ -6,9 +6,11 @@ import React, { useEffect, useState } from "react";
 import { Button } from ".";
 import { CiLogin, CiLogout } from "react-icons/ci";
 import { GiHamburgerMenu } from "react-icons/gi";
+import { IoCloseSharp } from "react-icons/io5";
 
 export const Navbar: React.FC = () => {
   const [scrolling, setScrolling] = useState(false);
+  const [open, setOpen] = useState(false);
   const user = "authenticated";
   const router = useRouter();
 
@@ -54,37 +56,77 @@ export const Navbar: React.FC = () => {
         scrolling ? "custom-bg shadow-lg shadow-black-500/40" : "bg-transparent"
       }`}
     >
-      <div className="justify-around flex text-center items-center">
+      <div className="justify-between flex text-center items-center mx-5">
         <div className="cursor-pointer" onClick={() => router.push("/")}>
           LOGO
         </div>
-        <div className="justify-between flex text-center items-center gap-[4vw]">
-          {links.map(({ id, link, href, className }) => (
-            <div key={id} className={className}>
-              <Link href={href}>{link}</Link>
-            </div>
-          ))}
+        <div className="hidden md:block">
+          <div className="ml-10 flex items-baseline gap-[3rem]">
+            {links.map(({ id, link, href, className }) => (
+              <div key={id} className={className}>
+                <Link href={href}>{link}</Link>
+              </div>
+            ))}
+          </div>
         </div>
         <div>
           <div className="justify-between flex text-center items-center gap-4">
             <DarkModeBtn />
-            <GiHamburgerMenu className="md:hidden" />
-            {user ? (
-              <>
-                <Button>
-                  Login <CiLogin size="25" />
-                </Button>
-              </>
-            ) : (
-              <>
-                <Button>
-                  Logout <CiLogout size="25" />
-                </Button>
-              </>
-            )}
+            <div className="hidden md:block">
+              {user ? (
+                <>
+                  <Button>
+                    Login <CiLogin size="25" />
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <Button>
+                    Hello Huu <CiLogout size="25" />
+                  </Button>
+                </>
+              )}
+            </div>
+
+            <div className="md:hidden cursor-pointer">
+              {" "}
+              {!open ? (
+                <GiHamburgerMenu onClick={() => setOpen(true)} size={20} />
+              ) : (
+                <>
+                  <IoCloseSharp onClick={() => setOpen(false)} size={20} />
+                </>
+              )}
+            </div>
           </div>
         </div>
       </div>
+      {open && (
+        <div className="md:hidden">
+          <div className="">
+            {links.map(({ id, link, href, className }) => (
+              <div key={id} className={className}>
+                <Link href={href}>{link}</Link>
+              </div>
+            ))}
+            <div>
+              {user ? (
+                <>
+                  <Button>
+                    Login <CiLogin size="25" />
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <Button>
+                    Hello Huu <CiLogout size="25" />
+                  </Button>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </nav>
   );
 };
