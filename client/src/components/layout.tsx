@@ -1,9 +1,10 @@
-// components/Layout.tsx
 import React from "react";
 import Head from "next/head";
 import { Navbar } from ".";
 import { Provider } from "@/provider/themeProvider";
+import { Poppins } from "next/font/google";
 
+const poppins = Poppins({ subsets: ["latin"], weight: ["400", "700"] });
 interface LayoutProps {
   title?: string;
   description?: string;
@@ -16,16 +17,18 @@ export const Layout: React.FC<LayoutProps> = ({
   children,
 }) => {
   return (
-    <div>
+    <>
       <Head>
         <title>{title}</title>
         <meta name="description" content={description} />
       </Head>
-      <Provider>
-        {" "}
-        <Navbar />
-        {children}
-      </Provider>
-    </div>
+      <div className={poppins.className}>
+        <Provider>
+          {" "}
+          <Navbar />
+          {children}
+        </Provider>
+      </div>
+    </>
   );
 };
