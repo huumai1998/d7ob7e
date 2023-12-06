@@ -3,3 +3,4 @@ export * from "./nav-bar";
 export * from "./button";
 export * from "./about";
 export * from "./footer";
+export * from "./container";
