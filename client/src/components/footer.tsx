@@ -6,6 +6,7 @@ import {
   footerCategoriesList,
   footerCustomerServiceList,
 } from "@/data";
+import { CiFacebook, CiLinkedin, CiYoutube } from "react-icons/ci";
 
 export const Footer = () => {
   return (
@@ -28,11 +29,28 @@ export const Footer = () => {
               </Link>
             ))}
           </div>
-          <div className="w-full sm:w-1/2 md:w-1/4 lg:w-1/6 mb-6 flex flex-col gap-2">
+          <div className="w-full md:w-1/3 mb-6 md:mb-0">
             <h3 className="text-base font-bold mb-2">About Us</h3>
-            {aboutUs.map(({ id, about }) => (
-              <div key={id}>{about}</div>
+            {aboutUs.map(({ id, about, copyRight }) => (
+              <div key={id}>
+                <p className="mb-2">{about}</p>
+                <p>{copyRight}</p>
+              </div>
             ))}
+          </div>
+          <div className="w-full sm:w-1/2 md:w-1/4 lg:w-1/6 mb-6 flex flex-col gap-2">
+            <h3 className="text-base font-bold mb-2">Follow Us</h3>
+            <div className="flex gap-2">
+              <Link href="#" target="_blank">
+                <CiFacebook size={30} />
+              </Link>
+              <Link href="#" target="_blank">
+                <CiYoutube size={30} />
+              </Link>
+              <Link href="#" target="_blank">
+                <CiLinkedin size={30} />
+              </Link>
+            </div>
           </div>
         </div>
       </Container>
