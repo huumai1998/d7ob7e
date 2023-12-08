@@ -1,9 +1,10 @@
 import React from "react";
-import { About } from ".";
+import { About, Banner } from ".";
 
 export const MainPage = () => {
   return (
     <>
+      <Banner />
       <About />
     </>
   );
