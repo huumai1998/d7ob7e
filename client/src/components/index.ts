@@ -5,3 +5,5 @@ export * from "./about";
 export * from "./footer";
 export * from "./container";
 export * from "./banner";
+export * from "./product";
+export * from "./product-cart";

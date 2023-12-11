@@ -37,7 +37,7 @@ export const products = [
         color: "Black",
         colorCode: "#000000",
         image:
-          "https://firebasestorage.googleapis.com/v0/b/e-shop-vid.appspot.com/o/products%2Flogitech-graphite.png?alt=media&token=d07334d8-ab2b-4648-a38b-2a062a1a49bc",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6366/6366560_rd.jpg",
       },
     ],
     reviews: [
@@ -97,7 +97,7 @@ export const products = [
         id: "6499b4887402b0efd394d8f3",
         userId: "6499b184b0e9a8c8709821d3",
         productId: "648437b38c44d52b9542e340",
-        rating: 4,
+        rating: 3,
         comment:
           "good enough. I like the camera and casing. the delivery was fast too.",
         createdDate: "2023-06-26T15:53:44.483Z",
@@ -118,7 +118,7 @@ export const products = [
         id: "6499a110efe4e4de451c7edc",
         userId: "6475af156bad4917456e6e1e",
         productId: "648437b38c44d52b9542e340",
-        rating: 5,
+        rating: 4,
         comment: "I really liked it!!",
         createdDate: "2023-06-26T14:30:40.998Z",
         user: {
@@ -149,8 +149,7 @@ export const products = [
       {
         color: "Graphite",
         colorCode: " #383838",
-        image:
-          "https://firebasestorage.googleapis.com/v0/b/e-shop-vid.appspot.com/o/products%2Flogitech-graphite.png?alt=media&token=d07334d8-ab2b-4648-a38b-2a062a1a49bc",
+        image: "https://i.ytimg.com/vi/ZjI-XmlPHwk/maxresdefault.jpg",
       },
     ],
     reviews: [],
