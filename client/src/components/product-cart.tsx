@@ -12,9 +12,6 @@ interface ProducCartProps {
 export const ProductCart: React.FC<ProducCartProps> = ({ data }) => {
   const router = useRouter();
 
-  const handleProduct = () => {
-    if(data.id !)
-  }
   const productRating =
     data.reviews.reduce((acc: number, item: any) => item.rating + acc, 0) /
     data.reviews.length;
