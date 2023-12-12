@@ -2,6 +2,7 @@
 import { TruncateText, formatPrice } from "@/utils";
 import { Rating } from "@mui/material";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import React from "react";
 
 interface ProducCartProps {
@@ -9,12 +10,18 @@ interface ProducCartProps {
 }
 
 export const ProductCart: React.FC<ProducCartProps> = ({ data }) => {
+  const router = useRouter();
+
+  const handleProduct = () => {
+    if(data.id !)
+  }
   const productRating =
     data.reviews.reduce((acc: number, item: any) => item.rating + acc, 0) /
     data.reviews.length;
   return (
     <>
       <div
+        onClick={() => router.push(`/product/${data.id}`)}
         className="col-span-1 cursor-pointer 
       border-[1.2px] border-slate-200 bg-slate-50
       rounded-sm p-2 transition hover:scale-105 text-center text-sm"

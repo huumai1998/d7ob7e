@@ -4,11 +4,12 @@ import Link from "next/link";
 // import { useRouter } from "next/navigation";
 import React, { useEffect } from "react";
 import { Container } from ".";
-// import { CiLogin, CiLogout } from "react-icons/ci";
-// import { GiHamburgerMenu } from "react-icons/gi";
+import { useRouter } from "next/navigation";
+import { CiShoppingCart } from "react-icons/ci";
 // import { IoCloseSharp } from "react-icons/io5";
 
 export const Navbar: React.FC = () => {
+  const router = useRouter();
   // const [scrolling, setScrolling] = useState(false);
   // const [open, setOpen] = useState(false);
   // const user = "authenticated";
@@ -60,7 +61,12 @@ export const Navbar: React.FC = () => {
             </Link>
             <div className="hidden md:block">Search</div>
             <div className="flex items-center gap-8 md:gap-12">
-              <div>CartCount</div>
+              <div
+                onClick={() => router.push(`/cart`)}
+                className="cursor-pointer"
+              >
+                <CiShoppingCart size={25} />
+              </div>
               <div>UserMenu</div>
             </div>
           </div>
