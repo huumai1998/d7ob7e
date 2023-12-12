@@ -1,4 +1,6 @@
+import { Container, ProductDetails } from "@/components";
 import { Layout } from "@/components/layout";
+import { dataTest } from "@/data/data-test";
 import React from "react";
 
 interface IPrams {
@@ -9,7 +11,9 @@ const Product = ({ params }: { params: IPrams }) => {
   console.log("param", params);
   return (
     <Layout title="Product" description="Product Page">
-      <div>Product Page</div>
+      <Container>
+        <ProductDetails product={dataTest} />
+      </Container>
     </Layout>
   );
 };

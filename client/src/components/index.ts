@@ -7,3 +7,4 @@ export * from "./container";
 export * from "./banner";
 export * from "./product";
 export * from "./product-cart";
+export * from "./productDetails";
