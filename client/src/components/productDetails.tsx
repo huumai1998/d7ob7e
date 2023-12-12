@@ -2,12 +2,13 @@
 import { Rating } from "@mui/material";
 import Image from "next/image";
 import React from "react";
+import { Button } from ".";
 interface ProductDetailsProps {
   product: any;
 }
 
 const Horizontal = () => {
-  return <hr className="w-[30%] my-2" />;
+  return <hr className="w-[40%] my-2" />;
 };
 
 export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
@@ -27,14 +28,14 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
       </div>
       <div className="flex flex-col gap-1 text-slate-500 text-sm">
         <h2 className="text-3xl font-medium text-slate-700">{product.name}</h2>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
           <Rating value={productRating} readOnly />
           <div>{product.reviews.length} reviews</div>
         </div>
         <Horizontal />
         <div className="text-justify">{product.description}</div>
         <Horizontal />
-        <div>
+        <div className="flex gap-2">
           <span className="font-semibold">BRAND: </span>
           {product.category}
         </div>
@@ -42,6 +43,11 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
           {product.inStock ? "In Stock" : "Out of Stock"}
         </div>
         <Horizontal />
+        <div>Color:</div>
+        <Horizontal />
+        <div>Quatity:</div>
+        <Horizontal />
+        <Button>Add to Cart</Button>
       </div>
     </div>
   );
