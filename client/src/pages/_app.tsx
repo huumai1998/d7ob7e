@@ -1,5 +1,5 @@
-import "../styles/main.scss";
 import App, { AppContext, AppInitialProps, AppProps } from "next/app";
+import "../styles/main.scss";
 
 type AppOwnProps = { example: string };
 
