@@ -1,5 +1,4 @@
-import { Container, MainPage } from "@/components";
-import { Layout } from "@/components/layout";
+import { Container, Layout, MainPage } from "@/components";
 import React from "react";
 
 const HomePage: React.FC = () => {
