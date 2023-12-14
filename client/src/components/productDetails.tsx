@@ -47,7 +47,9 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
         <Horizontal />
         <div>Quatity:</div>
         <Horizontal />
-        <Button>Add to Cart</Button>
+        <div>
+          <Button>Add to Cart</Button>
+        </div>
       </div>
     </div>
   );

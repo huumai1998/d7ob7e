@@ -6,7 +6,7 @@ export const dataTest = {
   price: 2999,
   brand: "apple",
   category: "Phone",
-  inStock: true,
+  inStock: false,
   images: [
     {
       color: "White",
