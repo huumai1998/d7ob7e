@@ -4,6 +4,7 @@ import { Rating } from "@mui/material";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React from "react";
+import { productRating } from "../utils";
 
 interface ProducCartProps {
   data: any;
@@ -12,9 +13,6 @@ interface ProducCartProps {
 export const ProductCart: React.FC<ProducCartProps> = ({ data }) => {
   const router = useRouter();
 
-  const productRating =
-    data.reviews.reduce((acc: number, item: any) => item.rating + acc, 0) /
-    data.reviews.length;
   return (
     <>
       <div
@@ -37,7 +35,7 @@ export const ProductCart: React.FC<ProducCartProps> = ({ data }) => {
           </div>
           <div className="mt-4">{TruncateText(data.name)}</div>
           <div>
-            <Rating value={productRating} readOnly />
+            <Rating value={productRating(data)} readOnly />
           </div>
           <div>{data.reviews.length} reviews</div>
           <div className="font-semibold">{formatPrice(data.price)}</div>
