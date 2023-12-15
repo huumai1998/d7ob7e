@@ -40,7 +40,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
           {product.category}
         </div>
         <div className={product.inStock ? "text-teal-400" : "text-rose-400"}>
-          {product.inStock ? "In Stock" : "Out of Stock"}
+          {product.inStock ? product.inStock + " items left" : "Out of Stock"}
         </div>
         <Horizontal />
         <div>Color:</div>
