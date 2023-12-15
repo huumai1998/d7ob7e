@@ -5,13 +5,18 @@ import React from "react";
 
 const Product = () => {
   const router = useRouter();
-  console.log("param", router.query.productId);
+  const params = router.query.productId;
+  console.log("param", params);
   return (
-    <Layout title="Product" description="Product Page">
-      <Container>
-        <ProductDetails product={dataTest} />
-      </Container>
-    </Layout>
+    <>
+      {params && (
+        <Layout title={dataTest.name} description="Product Page">
+          <Container>
+            <ProductDetails product={dataTest} />
+          </Container>
+        </Layout>
+      )}
+    </>
   );
 };
 
