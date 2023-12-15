@@ -9,3 +9,4 @@ export * from "./product";
 export * from "./product-cart";
 export * from "./productDetails";
 export * from "./layout";
+export * from "./setColor";

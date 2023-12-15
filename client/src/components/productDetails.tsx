@@ -1,10 +1,11 @@
 "use client";
 import { Rating } from "@mui/material";
-import Image from "next/image";
-import React, { useState } from "react";
+// import Image from "next/image";
+import React, { useCallback, useState } from "react";
 import { Button } from ".";
-import { CartProductType } from "@/types";
+import { CartProductType, SelectedImgType } from "@/types";
 import { productRating } from "@/utils";
+import SetColor from "./setColor";
 interface ProductDetailsProps {
   product: any;
 }
@@ -25,9 +26,17 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
     price: product.price,
   });
 
-  // const productRating =
-  //   product.reviews.reduce((acc: number, item: any) => item.rating + acc, 0) /
-  //   product.reviews.length;
+  const handleColorSelect = useCallback(
+    (value: SelectedImgType) => {
+      setCartProduct((prev) => {
+        return { ...prev, selectedImg: value };
+      });
+    },
+    [cartProduct.selectedImg]
+  );
+
+  console.log(cartProduct);
+
   return (
     <div className="grid gird-cols-1 md:grid-cols-2 gap-12">
       <div>
@@ -56,7 +65,11 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
           {product.inStock ? "In Stock" : "Out of Stock"}
         </div>
         <Horizontal />
-        <div>Color:</div>
+        <SetColor
+          cartProduct={cartProduct}
+          images={product.images}
+          handColorSelect={handleColorSelect}
+        />
         <Horizontal />
         <div>Quatity:</div>
         <Horizontal />
