@@ -2,7 +2,7 @@
 import { Rating } from "@mui/material";
 // import Image from "next/image";
 import React, { useCallback, useState } from "react";
-import { Button } from ".";
+import { Button, SetQuatity } from ".";
 import { CartProductType, SelectedImgType } from "@/types";
 import { productRating } from "@/utils";
 import SetColor from "./setColor";
@@ -26,11 +26,33 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
     price: product.price,
   });
 
+  // handle Color Selection
   const handleColorSelect = useCallback((value: SelectedImgType) => {
     setCartProduct((prev) => {
       return { ...prev, selectedImg: value };
     });
   }, []);
+
+  // handle Quatity in/decrease
+  const handleQtyIncrease = useCallback(() => {
+    if (cartProduct.quatity === 10) {
+      return;
+    }
+
+    setCartProduct((prev) => {
+      return { ...prev, quatity: ++prev.quatity };
+    });
+  }, [cartProduct]);
+
+  const handleQtyDecrease = useCallback(() => {
+    if (cartProduct.quatity === 1) {
+      return;
+    }
+
+    setCartProduct((prev) => {
+      return { ...prev, quatity: --prev.quatity };
+    });
+  }, [cartProduct]);
 
   console.log(cartProduct);
 
@@ -68,7 +90,11 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
           handColorSelect={handleColorSelect}
         />
         <Horizontal />
-        <div>Quatity:</div>
+        <SetQuatity
+          cartProduct={cartProduct}
+          handleQtyIncrease={handleQtyIncrease}
+          handleQtyDecrease={handleQtyDecrease}
+        />
         <Horizontal />
         <div>
           <Button>Add to Cart</Button>
