@@ -2,10 +2,10 @@
 import { Rating } from "@mui/material";
 // import Image from "next/image";
 import React, { useCallback, useState } from "react";
-import { Button, SetQuatity } from ".";
+import { Button, SetQuatity } from "..";
 import { CartProductType, SelectedImgType } from "@/types";
 import { productRating } from "@/utils";
-import SetColor from "./setColor";
+import SetColor from "../setColor";
 interface ProductDetailsProps {
   product: any;
 }
