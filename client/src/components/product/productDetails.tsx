@@ -96,8 +96,8 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
           handleQtyDecrease={handleQtyDecrease}
         />
         <Horizontal />
-        <div>
-          <Button>Add to Cart</Button>
+        <div className="max-w-[300px]">
+          <Button label="Add To Cart" onClick={() => {}} />
         </div>
       </div>
     </div>
