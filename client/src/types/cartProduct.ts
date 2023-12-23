@@ -5,7 +5,7 @@ export type CartProductType = {
   category: string;
   brand: string;
   selectedImg: SelectedImgType;
-  quantity: number;
+  quatity: number;
   price: number;
 };
 

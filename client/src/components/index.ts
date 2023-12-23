@@ -10,4 +10,4 @@ export * from "./product-cart";
 export * from "./productDetails";
 export * from "./layout";
 export * from "./setColor";
-export * from "./setQuantity";
+export * from "./setQuatity";

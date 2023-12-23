@@ -22,7 +22,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
     category: product.category,
     brand: product.brand,
     selectedImg: { ...product.images[0] },
-    quantity: 1,
+    quatity: 1,
     price: product.price,
   });
 
