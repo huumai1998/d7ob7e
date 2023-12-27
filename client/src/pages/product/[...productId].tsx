@@ -1,5 +1,5 @@
 import { Container, Layout } from "@/components";
-import { ProductDetails } from "@/components/product";
+import { ListRating, ProductDetails } from "@/components/product";
 import { dataTest } from "@/data/data-test";
 import { useRouter } from "next/router";
 import React from "react";
@@ -14,6 +14,10 @@ const Product = () => {
         <Layout title={dataTest.name} description="Product Page">
           <Container>
             <ProductDetails product={dataTest} />
+            <div className="flex flex-col mt-20 gap-4">
+              <div>Add Rating</div>
+              <ListRating product={dataTest} />
+            </div>
           </Container>
         </Layout>
       )}
