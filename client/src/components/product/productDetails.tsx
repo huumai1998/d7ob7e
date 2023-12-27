@@ -64,7 +64,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
         product={product}
         handleColorSelect={handleColorSelect}
       />
-      <div className="flex flex-col gap-1 text-slate-500 text-sm">
+      <div className="flex py-5 flex-col gap-1 text-slate-500 text-sm">
         <h2 className="text-3xl font-medium text-slate-700">{product.name}</h2>
         <div className="flex items-center gap-3">
           <Rating value={productRating(product)} readOnly />
