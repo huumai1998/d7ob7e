@@ -1,6 +1,6 @@
 import { products } from "@/data";
 import React from "react";
-import { ProductCart } from "..";
+import { ProductCart } from ".";
 
 export const Product = () => {
   return (
