@@ -6,6 +6,7 @@ import { Button, SetQuatity } from "..";
 import { CartProductType, SelectedImgType } from "@/types";
 import { productRating } from "@/utils";
 import SetColor from "../setColor";
+import { ProductImage } from ".";
 interface ProductDetailsProps {
   product: any;
 }
@@ -27,11 +28,14 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
   });
 
   // handle Color Selection
-  const handleColorSelect = useCallback((value: SelectedImgType) => {
-    setCartProduct((prev) => {
-      return { ...prev, selectedImg: value };
-    });
-  }, []);
+  const handleColorSelect = useCallback(
+    (value: SelectedImgType) => {
+      setCartProduct((prev) => {
+        return { ...prev, selectedImg: value };
+      });
+    },
+    [cartProduct.selectedImg]
+  );
 
   // handle Quatity in/decrease
   const handleQtyIncrease = useCallback(() => {
@@ -58,15 +62,11 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
 
   return (
     <div className="grid gird-cols-1 md:grid-cols-2 gap-12">
-      <div>
-        {" "}
-        {/* <Image
-          alt={product.name}
-          src={product.images[0].image}
-          fill
-          className="w-full h-full object-contain"
-        /> */}
-      </div>
+      <ProductImage
+        cartProduct={cartProduct}
+        product={product}
+        handleColorSelect={handleColorSelect}
+      />
       <div className="flex flex-col gap-1 text-slate-500 text-sm">
         <h2 className="text-3xl font-medium text-slate-700">{product.name}</h2>
         <div className="flex items-center gap-3">

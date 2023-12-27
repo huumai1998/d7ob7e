@@ -1,5 +1,6 @@
 import React from "react";
-import { Banner, Product } from ".";
+import { Banner } from ".";
+import { Product } from "./product";
 
 export const MainPage = () => {
   return (

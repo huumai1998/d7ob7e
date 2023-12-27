@@ -1,4 +1,5 @@
-import { Container, Layout, ProductDetails } from "@/components";
+import { Container, Layout } from "@/components";
+import { ProductDetails } from "@/components/product";
 import { dataTest } from "@/data/data-test";
 import { useRouter } from "next/router";
 import React from "react";
