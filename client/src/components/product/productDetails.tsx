@@ -4,7 +4,7 @@ import { Rating } from "@mui/material";
 import React, { useCallback, useState } from "react";
 import { Button, SetQuatity } from "..";
 import { CartProductType, SelectedImgType } from "@/types";
-import { productRating } from "@/utils";
+import { formatPrice, productRating } from "@/utils";
 import SetColor from "../setColor";
 import { ProductImage } from ".";
 interface ProductDetailsProps {
@@ -71,12 +71,18 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
           <div>{product.reviews.length} reviews</div>
         </div>
         <Horizontal />
+        <div className="flex gap-2">
+          <span className="font-semibold">PRICE: </span>
+          {formatPrice(product.price)}
+        </div>
+        <Horizontal />
         <div className="text-justify">{product.description}</div>
         <Horizontal />
         <div className="flex gap-2">
           <span className="font-semibold">BRAND: </span>
           {product.category}
         </div>
+        <Horizontal />
         <div className={product.inStock ? "text-teal-400" : "text-rose-400"}>
           {product.inStock ? "In Stock" : "Out of Stock"}
         </div>
