@@ -24,7 +24,7 @@ export const Button: React.FC<ButtonProps> = ({
     <button
       disabled={disabled}
       className={`
-    disabled: opacity-70 disabled:cursor-not-allowed
+    disabled:opacity-70 disabled:cursor-not-allowed
     rounded-md hover:opacity-80 transition w-full btn btn-outline gap-2 
     ${outline ? "bg-white" : "bg-slate-700"} 
     ${outline ? "text-slate-700" : "text-white"}
