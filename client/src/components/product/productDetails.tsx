@@ -28,14 +28,11 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
   });
 
   // handle Color Selection
-  const handleColorSelect = useCallback(
-    (value: SelectedImgType) => {
-      setCartProduct((prev) => {
-        return { ...prev, selectedImg: value };
-      });
-    },
-    [cartProduct.selectedImg]
-  );
+  const handleColorSelect = useCallback((value: SelectedImgType) => {
+    setCartProduct((prev) => {
+      return { ...prev, selectedImg: value };
+    });
+  }, []);
 
   // handle Quatity in/decrease
   const handleQtyIncrease = useCallback(() => {
