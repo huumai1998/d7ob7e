@@ -5,6 +5,7 @@ const nextConfig = {
       "firebasestorage.googleapis.com",
       "pisces.bbystatic.com",
       "i.ytimg.com",
+      "lh3.googleusercontent.com",
     ],
   },
 };
