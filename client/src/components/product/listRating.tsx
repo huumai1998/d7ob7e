@@ -21,7 +21,7 @@ export const ListRating: React.FC<ListRatingProps> = ({ product }) => {
                   <div>Avatar</div>
                   <div className="font-semibold">{review?.user.name}</div>
                   <div className="font-light">
-                    {moment(review.createDate).fromNow()}
+                    {moment(review.createdDate).fromNow()}
                   </div>
                 </div>
                 <div className="mt-2">
