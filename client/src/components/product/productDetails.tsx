@@ -17,7 +17,7 @@ const Horizontal = () => {
 };
 
 export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
-  const { cartTotalQty } = useCart();
+  const { handleAddProductToCart, cartProducts } = useCart();
 
   const [cartProduct, setCartProduct] = useState<CartProductType>({
     id: product.id,
@@ -29,8 +29,6 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
     quatity: 1,
     price: product.price,
   });
-
-  console.log(cartTotalQty);
 
   // handle Color Selection
   const handleColorSelect = useCallback((value: SelectedImgType) => {
@@ -60,7 +58,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
     });
   }, [cartProduct]);
 
-  console.log(cartProduct);
+  console.log(cartProducts);
 
   return (
     <div className="grid gird-cols-1 md:grid-cols-2 gap-12">
@@ -105,7 +103,10 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
         />
         <Horizontal />
         <div className="max-w-[300px]">
-          <Button label="Add To Cart" onClick={() => {}} />
+          <Button
+            label="Add To Cart"
+            onClick={() => handleAddProductToCart(cartProduct)}
+          />
         </div>
       </div>
     </div>
