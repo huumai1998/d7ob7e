@@ -7,6 +7,7 @@ import { CartProductType, SelectedImgType } from "@/types";
 import { formatPrice, productRating } from "@/utils";
 import SetColor from "../setColor";
 import { ProductImage } from ".";
+import { useCart } from "@/hooks";
 interface ProductDetailsProps {
   product: any;
 }
@@ -16,6 +17,8 @@ const Horizontal = () => {
 };
 
 export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
+  const { cartTotalQty } = useCart();
+
   const [cartProduct, setCartProduct] = useState<CartProductType>({
     id: product.id,
     name: product.name,
@@ -26,6 +29,8 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
     quatity: 1,
     price: product.price,
   });
+
+  console.log(cartTotalQty);
 
   // handle Color Selection
   const handleColorSelect = useCallback((value: SelectedImgType) => {

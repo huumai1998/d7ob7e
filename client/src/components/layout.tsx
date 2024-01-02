@@ -3,6 +3,7 @@ import Head from "next/head";
 import { Footer, Navbar } from ".";
 import { Provider } from "@/provider/themeProvider";
 import { Poppins } from "next/font/google";
+import { CartProvider } from "@/provider";
 
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "700"] });
 interface LayoutProps {
@@ -23,14 +24,16 @@ export const Layout: React.FC<LayoutProps> = ({
         <meta name="description" content={description} />
       </Head>
       <div className={`${poppins.className}`}>
-        <div className="flex flex-col min-h-screen">
-          <Provider>
-            {" "}
-            <Navbar />
-            <main className="flex-grow">{children}</main>
-            <Footer />
-          </Provider>
-        </div>
+        <CartProvider>
+          <div className="flex flex-col min-h-screen">
+            <Provider>
+              {" "}
+              <Navbar />
+              <main className="flex-grow">{children}</main>
+              <Footer />
+            </Provider>
+          </div>
+        </CartProvider>
       </div>
     </>
   );
