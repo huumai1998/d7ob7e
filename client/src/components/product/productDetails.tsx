@@ -1,13 +1,15 @@
 "use client";
 import { Rating } from "@mui/material";
 // import Image from "next/image";
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Button, SetQuatity } from "..";
-import { CartProductType, SelectedImgType } from "@/types";
+import { CartContextType, CartProductType, SelectedImgType } from "@/types";
 import { formatPrice, productRating } from "@/utils";
 import SetColor from "../setColor";
 import { ProductImage } from ".";
 import { useCart } from "@/hooks";
+import { MdCheckCircle } from "react-icons/md";
+import { useRouter } from "next/navigation";
 interface ProductDetailsProps {
   product: any;
 }
@@ -18,6 +20,7 @@ const Horizontal = () => {
 
 export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
   const { handleAddProductToCart, cartProducts } = useCart();
+  const [isProductInCart, setIsProductInCart] = useState(false);
 
   const [cartProduct, setCartProduct] = useState<CartProductType>({
     id: product.id,
@@ -29,6 +32,21 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
     quatity: 1,
     price: product.price,
   });
+  const router = useRouter();
+
+  useEffect(() => {
+    setIsProductInCart(false);
+
+    if (cartProducts) {
+      const existingIndex = cartProducts.findIndex(
+        (item) => item.id === product.id
+      );
+
+      if (existingIndex > -1) {
+        setIsProductInCart(true);
+      }
+    }
+  }, [cartProducts]);
 
   // handle Color Selection
   const handleColorSelect = useCallback((value: SelectedImgType) => {
@@ -90,24 +108,44 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
           {product.inStock ? "In Stock" : "Out of Stock"}
         </div>
         <Horizontal />
-        <SetColor
-          cartProduct={cartProduct}
-          images={product.images}
-          handColorSelect={handleColorSelect}
-        />
-        <Horizontal />
-        <SetQuatity
-          cartProduct={cartProduct}
-          handleQtyIncrease={handleQtyIncrease}
-          handleQtyDecrease={handleQtyDecrease}
-        />
-        <Horizontal />
-        <div className="max-w-[300px]">
-          <Button
-            label="Add To Cart"
-            onClick={() => handleAddProductToCart(cartProduct)}
-          />
-        </div>
+        {isProductInCart ? (
+          <>
+            <p className="mb-2 text-slate-500 items-center gap-1">
+              <MdCheckCircle className="text-teal-400" />
+              <span>Product added to cart</span>
+            </p>
+            <div className="max-w-[300px]">
+              <Button
+                label="View Cart"
+                outline
+                onClick={() => {
+                  router.push("/cart");
+                }}
+              />
+            </div>
+          </>
+        ) : (
+          <>
+            <SetColor
+              cartProduct={cartProduct}
+              images={product.images}
+              handColorSelect={handleColorSelect}
+            />
+            <Horizontal />
+            <SetQuatity
+              cartProduct={cartProduct}
+              handleQtyIncrease={handleQtyIncrease}
+              handleQtyDecrease={handleQtyDecrease}
+            />
+            <Horizontal />
+            <div className="max-w-[300px]">
+              <Button
+                label="Add To Cart"
+                onClick={() => handleAddProductToCart(cartProduct)}
+              />
+            </div>
+          </>
+        )}
       </div>
     </div>
   );
