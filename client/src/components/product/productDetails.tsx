@@ -110,7 +110,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
         <Horizontal />
         {isProductInCart ? (
           <>
-            <p className="mb-2 text-slate-500 items-center gap-1">
+            <p className="mb-2 flex text-slate-500 items-center gap-1">
               <MdCheckCircle className="text-teal-400" />
               <span>Product added to cart</span>
             </p>
@@ -121,6 +121,12 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
                 onClick={() => {
                   router.push("/cart");
                 }}
+              />
+            </div>
+            <div className="max-w-[300px]">
+              <Button
+                label="Buy More"
+                onClick={() => setIsProductInCart(false)}
               />
             </div>
           </>
