@@ -7,6 +7,8 @@ import {
   useState,
 } from "react";
 
+import { toast } from "react-hot-toast";
+
 export const CartContext = createContext<CartContextType | null>(null);
 
 interface Props {
@@ -35,6 +37,8 @@ export const CartContextProvider = (props: Props) => {
       } else {
         updateCart = [product];
       }
+
+      toast.success("Product added to cart");
       localStorage.setItem("eShopCartItems", JSON.stringify(updateCart));
       return updateCart;
     });
