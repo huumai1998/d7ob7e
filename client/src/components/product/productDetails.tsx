@@ -125,7 +125,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
             </div>
             <div className="max-w-[300px]">
               <Button
-                label="Buy More"
+                label="Buy Again"
                 onClick={() => setIsProductInCart(false)}
               />
             </div>
