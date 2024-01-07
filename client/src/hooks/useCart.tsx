@@ -1,3 +1,5 @@
+"use client";
+
 import { CartContextType, CartProductType } from "@/types";
 import {
   createContext,
