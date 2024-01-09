@@ -23,6 +23,7 @@ export const CartContextProvider = (props: Props) => {
     null
   );
 
+  // learn this
   useEffect(() => {
     const cartItems: any = localStorage.getItem("eShopCartItems");
     const cProducts: CartProductType[] | null = JSON.parse(cartItems);
