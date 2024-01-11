@@ -11,6 +11,8 @@ interface ItemContentProps {
   item: CartProductType;
 }
 
+// xiu lam
+
 export const ItemContent: React.FC<ItemContentProps> = ({ item }) => {
   return (
     <div
