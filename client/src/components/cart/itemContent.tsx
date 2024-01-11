@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import { SetQuatity } from "..";
+import { useCart } from "@/hooks";
 
 interface ItemContentProps {
   item: CartProductType;
@@ -14,6 +15,7 @@ interface ItemContentProps {
 // xiu lam
 
 export const ItemContent: React.FC<ItemContentProps> = ({ item }) => {
+  const { handleRemoveProductFromCart } = useCart();
   return (
     <div
       className="grid grid-cols-5 text-xs md:text-sm gap-4 border-t-[1.5px]
@@ -34,7 +36,10 @@ export const ItemContent: React.FC<ItemContentProps> = ({ item }) => {
           <Link href={`/product/${item.id}`}>{TruncateText(item.name)}</Link>
           <div>{item.selectedImg.color}</div>
           <div className="w-[70px]">
-            <button className="text-slate-500 underline" onClick={() => {}}>
+            <button
+              className="text-slate-500 underline"
+              onClick={() => handleRemoveProductFromCart(item)}
+            >
               Remove
             </button>
           </div>
