@@ -34,16 +34,23 @@ export const CartContextProvider = (props: Props) => {
   const handleRemoveProductFromCart = useCallback(
     (product: CartProductType) => {
       if (cartProducts) {
-        const filteredProducts = cartProducts.filter((item) => {
-          return item.id !== product.id;
-        });
-
-        setCartProducts(filteredProducts);
-        toast.success("Product removed");
-        localStorage.setItem(
-          "eShopCartItems",
-          JSON.stringify(filteredProducts)
+        const indexToRemove = cartProducts.findIndex(
+          (item) => item.id === product.id
         );
+
+        if (indexToRemove !== -1) {
+          const filteredProducts = [
+            ...cartProducts.slice(0, indexToRemove),
+            ...cartProducts.slice(indexToRemove + 1),
+          ];
+
+          setCartProducts(filteredProducts);
+          toast.success("Product removed");
+          localStorage.setItem(
+            "eShopCartItems",
+            JSON.stringify(filteredProducts)
+          );
+        }
       }
     },
     [cartProducts]
