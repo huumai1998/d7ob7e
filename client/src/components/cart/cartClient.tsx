@@ -6,9 +6,11 @@ import { MdArrowBack } from "react-icons/md";
 import { Heading } from "../product";
 import { Button } from "..";
 import { ItemContent } from ".";
+import { formatPrice } from "@/utils";
 
 export const CartClient = () => {
-  const { cartProducts, handleClearCart } = useCart();
+  const { cartProducts, handleClearCart, cartTotalAmount, cartTotalTax } =
+    useCart();
 
   if (!cartProducts || cartProducts.length === 0) {
     return (
@@ -55,8 +57,12 @@ export const CartClient = () => {
         </div>
         <div className="text-sm flex-col gap-1 items-start">
           <div className="flex justify-between text-base font-semibold w-full">
+            <span>Tax</span>
+            <span>{formatPrice(cartTotalTax)}</span>
+          </div>
+          <div className="flex justify-between text-base font-semibold w-full">
             <span>Subtotal</span>
-            <span>10</span>
+            <span>{formatPrice(cartTotalAmount)}</span>
           </div>
           <p className="text-slate-500">
             Taxes and shipping calcuate at checkout

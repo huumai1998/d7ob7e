@@ -2,6 +2,8 @@ import { CartProductType } from ".";
 
 export type CartContextType = {
   cartTotalQty: number;
+  cartTotalTax: number;
+  cartTotalAmount: number;
   cartProducts: CartProductType[] | null;
   handleAddProductToCart: (product: CartProductType) => void;
   handleRemoveProductFromCart: (product: CartProductType) => void;

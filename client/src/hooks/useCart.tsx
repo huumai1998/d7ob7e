@@ -19,13 +19,14 @@ interface Props {
 
 export const CartContextProvider = (props: Props) => {
   const [cartTotalQty, setCartTotalQty] = useState(0);
-  const [cartTotalAmout, setCartTotalAmount] = useState(0);
+  const [cartTotalTax, setCartTax] = useState(0);
+  const [cartTotalAmount, setCartTotalAmount] = useState(0);
   const [cartProducts, setCartProducts] = useState<CartProductType[] | null>(
     null
   );
 
   console.log("qty", cartTotalQty);
-  console.log("amout", cartTotalAmout);
+  console.log("amout", cartTotalAmount);
 
   // learn this
   useEffect(() => {
@@ -39,20 +40,24 @@ export const CartContextProvider = (props: Props) => {
   useEffect(() => {
     const getTotals = () => {
       if (cartProducts) {
-        const { total, qty } = cartProducts?.reduce(
+        const { total, tax, qty } = cartProducts?.reduce(
           (acc, item) => {
             const itemTotal = item.price * item.quatity;
+            const itemTax = itemTotal * 0.05;
 
-            acc.total += itemTotal;
+            acc.tax += itemTax;
+            acc.total += itemTotal + itemTax;
             acc.qty += item.quatity;
 
             return acc;
           },
           {
+            tax: 0,
             total: 0,
             qty: 0,
           }
         );
+        setCartTax(tax);
         setCartTotalQty(qty);
         setCartTotalAmount(total);
       }
@@ -165,6 +170,8 @@ export const CartContextProvider = (props: Props) => {
 
   const value = {
     cartTotalQty,
+    cartTotalTax,
+    cartTotalAmount,
     cartProducts,
     handleAddProductToCart,
     handleRemoveProductFromCart,

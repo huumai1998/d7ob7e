@@ -8,3 +8,4 @@ export * from "./banner";
 export * from "./layout";
 export * from "./setColor";
 export * from "./setQuatity";
+export * from "./cartCount";
