@@ -3,7 +3,7 @@
 import Link from "next/link";
 // import { useRouter } from "next/navigation";
 import React, { useEffect } from "react";
-import { Container } from ".";
+import { CartCount, Container } from ".";
 import { useRouter } from "next/navigation";
 import { CiShoppingCart } from "react-icons/ci";
 // import { IoCloseSharp } from "react-icons/io5";
@@ -65,7 +65,7 @@ export const Navbar: React.FC = () => {
                 onClick={() => router.push(`/cart`)}
                 className="cursor-pointer"
               >
-                <CiShoppingCart size={25} />
+                <CartCount />
               </div>
               <div>UserMenu</div>
             </div>

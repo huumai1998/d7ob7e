@@ -9,8 +9,13 @@ import { ItemContent } from ".";
 import { formatPrice } from "@/utils";
 
 export const CartClient = () => {
-  const { cartProducts, handleClearCart, cartTotalAmount, cartTotalTax } =
-    useCart();
+  const {
+    cartProducts,
+    handleClearCart,
+    cartTotalAmount,
+    cartTotalTax,
+    cartTotal,
+  } = useCart();
 
   if (!cartProducts || cartProducts.length === 0) {
     return (
@@ -55,8 +60,12 @@ export const CartClient = () => {
             outline
           />
         </div>
-        <div className="text-sm flex-col gap-1 items-start">
+        <div className="text-sm w-[300px] flex-col ga gap-1 items-start">
           <div className="flex justify-between text-base font-semibold w-full">
+            <span>Total</span>
+            <span>{formatPrice(cartTotal)}</span>
+          </div>
+          <div className="flex text-slate-500 justify-between w-full">
             <span>Tax</span>
             <span>{formatPrice(cartTotalTax)}</span>
           </div>
@@ -64,9 +73,6 @@ export const CartClient = () => {
             <span>Subtotal</span>
             <span>{formatPrice(cartTotalAmount)}</span>
           </div>
-          <p className="text-slate-500">
-            Taxes and shipping calcuate at checkout
-          </p>
           <Button label="Checkout" onClick={() => {}} />
           <Link
             href="/"
