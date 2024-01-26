@@ -33,8 +33,8 @@ export const Button: React.FC<ButtonProps> = ({
     ${small ? "py px-2 border-[1px]" : "py-3 px-4"}
     ${custom ? custom : ""}`}
     >
-      {Icon && <Icon size={24} />}
       {label}
+      {Icon && <Icon size={24} />}
     </button>
   );
 };

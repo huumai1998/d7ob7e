@@ -2,7 +2,7 @@
 import { useCart } from "@/hooks";
 import Link from "next/link";
 import React from "react";
-import { MdArrowBack } from "react-icons/md";
+import { MdArrowBack, MdArrowForward } from "react-icons/md";
 import { Heading } from "../product";
 import { Button } from "..";
 import { ItemContent } from ".";
@@ -14,7 +14,7 @@ export const CartClient = () => {
     handleClearCart,
     cartTotalAmount,
     cartTotalTax,
-    cartTotal,
+    cartSubTotal,
   } = useCart();
 
   if (!cartProducts || cartProducts.length === 0) {
@@ -62,18 +62,19 @@ export const CartClient = () => {
         </div>
         <div className="text-sm w-[300px] flex-col ga gap-1 items-start">
           <div className="flex justify-between text-base font-semibold w-full">
-            <span>Total</span>
-            <span>{formatPrice(cartTotal)}</span>
+            <span>Subtotal</span>
+            <span>{formatPrice(cartSubTotal)}</span>
           </div>
           <div className="flex text-slate-500 justify-between w-full">
             <span>Tax</span>
             <span>{formatPrice(cartTotalTax)}</span>
           </div>
-          <div className="flex justify-between text-base font-semibold w-full">
-            <span>Subtotal</span>
-            <span>{formatPrice(cartTotalAmount)}</span>
-          </div>
-          <Button label="Checkout" onClick={() => {}} />
+          <Button
+            custom="custom"
+            icon={MdArrowForward}
+            label={`Pay ${formatPrice(cartTotalAmount)}`}
+            onClick={() => {}}
+          />
           <Link
             href="/"
             className="text-slate-500 flex items-center gap-1 mt-2"
