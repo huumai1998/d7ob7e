@@ -66,7 +66,7 @@ export const CartClient = () => {
             <span>{formatPrice(cartSubTotal)}</span>
           </div>
           <div className="flex text-slate-500 justify-between w-full">
-            <span>Tax</span>
+            <span>Taxes</span>
             <span>{formatPrice(cartTotalTax)}</span>
           </div>
           <Button
