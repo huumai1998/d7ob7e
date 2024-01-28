@@ -5,7 +5,7 @@ import Link from "next/link";
 import React, { useEffect } from "react";
 import { CartCount, Container } from ".";
 import { useRouter } from "next/navigation";
-import { CiShoppingCart } from "react-icons/ci";
+// import { CiShoppingCart } from "react-icons/ci";
 // import { IoCloseSharp } from "react-icons/io5";
 
 export const Navbar: React.FC = () => {
