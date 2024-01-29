@@ -3,8 +3,7 @@ import { useCart } from "@/hooks";
 import Link from "next/link";
 import React from "react";
 import { MdArrowBack, MdArrowForward } from "react-icons/md";
-import { Heading } from "../product";
-import { Button } from "..";
+import { Button, Heading } from "..";
 import { ItemContent } from ".";
 import { formatPrice } from "@/utils";
 
@@ -71,7 +70,6 @@ export const CartClient = () => {
           </div>
           <Button
             custom="custom"
-            icon={MdArrowForward}
             label={`Pay ${formatPrice(cartTotalAmount)}`}
             onClick={() => {}}
           />
