@@ -1,8 +1,9 @@
 "use client";
 import React from "react";
-import { Avatar, Heading } from ".";
+import { Avatar } from ".";
 import moment from "moment";
 import { Rating } from "@mui/material";
+import { Heading } from "..";
 
 interface ListRatingProps {
   product: any;
