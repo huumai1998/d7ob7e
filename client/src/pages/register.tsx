@@ -1,5 +1,5 @@
 import { Container, FormWrap, Layout } from "@/components";
-import { RegisterForm } from "@/components/register";
+import { RegisterForm } from "@/components/form";
 import React from "react";
 
 const Register = () => {
