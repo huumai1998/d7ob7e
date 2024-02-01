@@ -9,6 +9,5 @@ export * from "./layout";
 export * from "./setColor";
 export * from "./setQuatity";
 export * from "./cartCount";
-export * from "./input";
 export * from "./formWrap";
 export * from "./heading";

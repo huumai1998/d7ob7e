@@ -1,9 +1,10 @@
 "use client";
 import React, { useState } from "react";
-import { Button, Heading, Input } from "..";
+import { Button, Heading } from "..";
 import { FieldValues, SubmitHandler, useForm } from "react-hook-form";
 import Link from "next/link";
 import { FaGoogle } from "react-icons/fa";
+import { Input } from ".";
 
 export const RegisterForm = () => {
   const [isLoading, setIsLoading] = useState(false);
