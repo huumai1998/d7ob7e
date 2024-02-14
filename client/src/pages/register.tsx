@@ -17,4 +17,3 @@ const Register = () => {
 };
 
 export default Register;
-// do it
