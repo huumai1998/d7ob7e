@@ -43,7 +43,7 @@ export const Input: React.FC<InputProps> = ({
       />
       <label
         htmlFor={id}
-        className={`absolute cursor-text text-md duration-150
+        className={`absolute cursor-text text-sm duration-150
        transform -translate-y-5 top-6 z-10 origin-[0] left-4
        peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0
        peer-focus:scale-75 peer-focus:-translate-y-5
