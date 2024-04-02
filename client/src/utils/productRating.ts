@@ -1,4 +1,3 @@
-// set data
 export const productRating = (data: any) => {
   return (
     data.reviews.reduce((acc: number, item: any) => item.rating + acc, 0) /
