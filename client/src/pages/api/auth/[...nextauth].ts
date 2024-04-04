@@ -55,7 +55,7 @@ export const authOptions = {
   },
   debug: process.env.NODE_ENV == "development",
   session: {
-    strategy: "jwt" as SessionStrategy, // Specify the type explicitly
+    strategy: "jwt" as SessionStrategy,
   },
   secret: process.env.NEXTAUTH_SECRET,
 };
