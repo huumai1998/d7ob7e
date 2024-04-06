@@ -8,7 +8,7 @@ import { Input } from ".";
 import axios from "axios";
 import toast from "react-hot-toast";
 import { signIn } from "next-auth/react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "next/router";
 
 export const RegisterForm = () => {
   const [isLoading, setIsLoading] = useState(false);
@@ -33,7 +33,6 @@ export const RegisterForm = () => {
       .post("/api/register", data)
       .then(() => {
         toast.success("Account Created");
-
         signIn("credentials", {
           email: data.email,
           password: data.password,
@@ -41,7 +40,6 @@ export const RegisterForm = () => {
         }).then((callback) => {
           if (callback?.ok) {
             router.push("/cart");
-            router.refresh();
             toast.success("Logged In");
           }
 
