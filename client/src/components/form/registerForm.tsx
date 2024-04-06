@@ -48,7 +48,17 @@ export const RegisterForm = () => {
           }
         });
       })
-      .catch(() => toast.error("Something went wrong!"))
+      .catch((error) => {
+        if (error.response) {
+          const { data } = error.response;
+          toast.error(data.error);
+        } else if (error.request) {
+          toast.error("No response received from the server");
+        } else {
+          console.error("Error during request setup:", error.message);
+          toast.error("Something went wrong!");
+        }
+      })
       .finally(() => {
         setIsLoading(false);
       });

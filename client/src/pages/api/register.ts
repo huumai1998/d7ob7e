@@ -1,7 +1,6 @@
 import { NextApiRequest, NextApiResponse } from "next";
 import bcrypt from "bcrypt";
 import prisma from "@/libs/prismadb";
-import { error } from "console";
 
 export default async function handler(
   req: NextApiRequest,
@@ -20,6 +19,16 @@ export default async function handler(
   }
 
   try {
+    const existingUser = await prisma.user.findUnique({
+      where: { email },
+    });
+
+    if (existingUser) {
+      return res.status(400).json({
+        error: "Email is already in use, please use a different email",
+      });
+    }
+
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const newUser = await prisma.user.create({
