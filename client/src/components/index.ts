@@ -1,7 +1,6 @@
 export * from "./mainPage";
 export * from "./nav-bar";
 export * from "./button";
-export * from "./about";
 export * from "./footer";
 export * from "./container";
 export * from "./banner";
@@ -11,3 +10,6 @@ export * from "./setQuatity";
 export * from "./cartCount";
 export * from "./formWrap";
 export * from "./heading";
+export * from "./userMenu";
+export * from "./menuItem";
+export * from "./backDrop";
