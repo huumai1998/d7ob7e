@@ -5,6 +5,7 @@ import { AiFillCaretDown } from "react-icons/ai";
 import Link from "next/link";
 import { MenuItem } from "./menuItem";
 import { signOut } from "next-auth/react";
+import { BackDrop } from "./backDrop";
 
 export const UserMenu = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -60,6 +61,7 @@ export const UserMenu = () => {
           </div>
         )}
       </div>
+      {isOpen ? <BackDrop onClick={toggleOpen} /> : null}
     </>
   );
 };
