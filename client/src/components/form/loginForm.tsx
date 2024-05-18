@@ -5,6 +5,9 @@ import { FieldValues, SubmitHandler, useForm } from "react-hook-form";
 import Link from "next/link";
 import { FaGoogle } from "react-icons/fa";
 import { Input } from ".";
+import { signIn } from "next-auth/react";
+import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 
 export const LoginForm = () => {
   const [isLoading, setIsLoading] = useState(false);
@@ -19,9 +22,25 @@ export const LoginForm = () => {
     },
   });
 
+  const router = useRouter();
+
   const onSubmit: SubmitHandler<FieldValues> = (data) => {
     setIsLoading(true);
-    console.log(data);
+    signIn("credentials", {
+      ...data,
+      redirect: false,
+    }).then((callback) => {
+      setIsLoading(false);
+
+      if (callback?.ok) {
+        router.push("/cart");
+        toast.success("Logged In");
+      }
+
+      if (callback?.error) {
+        toast.error(callback.error);
+      }
+    });
   };
   return (
     <>
